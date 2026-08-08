@@ -7,7 +7,14 @@
 
 import UIKit
 
+protocol EntryProvider {
+    func randomEntry() -> Entry?
+    func remove(entry: Entry)
+}
+
 class RollViewController: UIViewController {
+    let entryProvider: EntryProvider
+
     var entry: Entry? = nil {
         didSet {
             entryNameLabel.text = entry?.thing ?? ""
@@ -38,7 +45,8 @@ class RollViewController: UIViewController {
         }
     }
 
-    init() {
+    init(entryProvider: EntryProvider) {
+        self.entryProvider = entryProvider
         super.init(nibName: "RollViewController", bundle: nil)
     }
     
@@ -50,9 +58,16 @@ class RollViewController: UIViewController {
         super.viewDidLoad()
         currentContainer = .roll
     }
+    
+    func pickRandomEntry() {
+        guard let entry = entryProvider.randomEntry() else {
+            return
+        }
+        self.entry = entry
+    }
 
     @IBAction func rollButtonPressed() {
-        print("ROLL!")
+        pickRandomEntry()
     }
 
     @IBAction func doneButtonPressed() {

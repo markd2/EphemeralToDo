@@ -42,7 +42,7 @@ class CatalogTableListDirectoryViewController: UIViewController {
 
 
     @IBAction func rollButtonPressed() {
-        let rollVC = RollViewController()
+        let rollVC = RollViewController(entryProvider: self)
         rollVC.modalPresentationStyle = .pageSheet
         rollVC.modalTransitionStyle = .coverVertical
         self.present(rollVC, animated: true, completion: nil)
@@ -117,5 +117,18 @@ extension CatalogTableListDirectoryViewController : UITextFieldDelegate {
         
         return false
     }
+}
+
+extension CatalogTableListDirectoryViewController: EntryProvider {
+    func randomEntry() -> Entry? {
+        guard !entries.isEmpty else { return nil }
+
+        let entry = entries.randomElement()
+        return entry
+    }
+
+    func remove(entry: Entry) {
+    }
 
 }
+
