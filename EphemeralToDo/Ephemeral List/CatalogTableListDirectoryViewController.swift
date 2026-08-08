@@ -21,6 +21,11 @@ class CatalogTableListDirectoryViewController: UIViewController {
 //        saveEntries(entries)
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        textField.becomeFirstResponder()
+    }
+
     func loadEntries() {
         if let data = UserDefaults.standard.data(forKey: "EntriesJSON"),
            let entries = try? JSONDecoder().decode([Entry].self, from: data) {
@@ -61,7 +66,7 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
                                                  for: indexPath)
         
         let entry = entries[indexPath.row]
-
+        
         cell.textLabel!.text = entry.thing
         
         return cell
@@ -70,7 +75,7 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
     func tableView(_ tableView: UITableView,
                    commit editingStyle: UITableViewCell.EditingStyle,
                    forRowAt indexPath: IndexPath) {
-
+        
         if editingStyle == .delete {
             entries.remove(at: indexPath.row)
             self.tableView.deleteRows(at: [indexPath], with: .automatic)
@@ -78,15 +83,36 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
             // saveEntries(entries)
         }
     }
-
+    
     func tableView(_ tableView: UITableView,
                    moveRowAt sourceIndexPath: IndexPath,
                    to destinationIndexPath: IndexPath) {
         let entry = entries[sourceIndexPath.row]
-
+        
         entries.remove(at: sourceIndexPath.row)
         entries.insert(entry, at: destinationIndexPath.row)
-
+        
         saveEntries(entries)
     }
+    
+}
+
+extension CatalogTableListDirectoryViewController : UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        defer {
+            textField.text = ""
+        }
+
+        guard let thing = textField.text, !thing.isEmpty else {
+            return false
+        }
+        
+        let entry = Entry(thing)
+        entries.append(entry)
+        saveEntries(entries)
+        tableView.reloadData()
+        
+        return false
+    }
+
 }
