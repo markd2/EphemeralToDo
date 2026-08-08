@@ -57,7 +57,6 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
     }
     
     
-    // Provide a cell object for each row.
     func tableView(_ tableView: UITableView,
                    cellForRowAt indexPath: IndexPath) 
     -> UITableViewCell {
@@ -69,5 +68,17 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
         cell.textLabel!.text = entry.thing
         
         return cell
+    }
+    
+    func tableView(_ tableView: UITableView,
+                   commit editingStyle: UITableViewCell.EditingStyle,
+                   forRowAt indexPath: IndexPath) {
+
+        if editingStyle == .delete {
+            entries.remove(at: indexPath.row)
+            self.tableView.deleteRows(at: [indexPath], with: .automatic)
+
+            // saveEntries(entries)
+        }
     }
 }
