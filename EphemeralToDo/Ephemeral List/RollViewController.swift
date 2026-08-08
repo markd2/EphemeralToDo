@@ -9,7 +9,7 @@ import UIKit
 
 protocol EntryProvider {
     func randomEntry() -> Entry?
-    func remove(entry: Entry)
+    func remove(_ entry: Entry)
 }
 
 class RollViewController: UIViewController {
@@ -17,7 +17,7 @@ class RollViewController: UIViewController {
 
     var entry: Entry? = nil {
         didSet {
-            entryNameLabel.text = entry?.thing ?? ""
+            entryNameLabel.text = entry?.thing ?? "(all gone)"
             currentContainer = .entry
         }
     }
@@ -71,11 +71,13 @@ class RollViewController: UIViewController {
     }
 
     @IBAction func doneButtonPressed() {
-        print("DONE!")
+        guard let entry = entry else { return }
+        entryProvider.remove(entry)
+        currentContainer = .roll
     }
 
     @IBAction func doneKeepButtonPressed() {
-        print("DOONE / KEEPE")
+        currentContainer = .roll
     }
 
     @IBAction func timeboxButtonPressed() {

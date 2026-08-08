@@ -127,7 +127,10 @@ extension CatalogTableListDirectoryViewController: EntryProvider {
         return entry
     }
 
-    func remove(entry: Entry) {
+    func remove(_ entry: Entry) {
+        entries.removeAll(where: { $0.id == entry.id })
+        saveEntries(entries)
+        tableView.reloadData()
     }
 
 }
