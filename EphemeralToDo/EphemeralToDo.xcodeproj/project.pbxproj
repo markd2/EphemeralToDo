@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D1F722F30273D2300975976 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DBD29682B409B8700B8A65F /* Entry.swift */; };
 		7D2A6C2C2B40A3EA00FE10AB /* EntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2A6C2B2B40A3EA00FE10AB /* EntryView.swift */; };
 		7D2A6C2E2B40A3F200FE10AB /* RunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2A6C2D2B40A3F200FE10AB /* RunView.swift */; };
 		7D54905D2E5B9831000C5BF4 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DBD29682B409B8700B8A65F /* Entry.swift */; };
@@ -297,6 +298,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1F722F30273D2300975976 /* Entry.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

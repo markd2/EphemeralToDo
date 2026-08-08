@@ -8,10 +8,34 @@ class CatalogTableListDirectoryViewController: UIViewController {
     @IBOutlet var tableView: UITableView!
     @IBOutlet var textField: UITextField!
 
+    var entries: [Entry] = []
+
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.register(UITableViewCell.self,
                             forCellReuseIdentifier: "cellTypeIdentifier")
+        loadEntries()
+//        entries = [ Entry("Two-pagers"),
+//                    Entry("Greeble bork"),
+//                    Entry("Fnord Bork") ]
+//        saveEntries(entries)
+    }
+
+    func loadEntries() {
+        if let data = UserDefaults.standard.data(forKey: "EntriesJSON"),
+           let entries = try? JSONDecoder().decode([Entry].self, from: data) {
+            self.entries = entries;
+        } else {
+            self.entries = []
+        }
+    }
+
+    func saveEntries(_ entries: [Entry]) {
+        let data = try! JSONEncoder().encode(entries)
+        UserDefaults.standard.set(data, forKey: "EntriesJSON")
+        UserDefaults.standard.synchronize()
+        UserDefaults.standard.synchronize()
+        UserDefaults.standard.synchronize() // otherwise it might skid
     }
 
 }
@@ -19,7 +43,8 @@ class CatalogTableListDirectoryViewController: UIViewController {
 extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView,
                    numberOfRowsInSection section: Int) -> Int {
-        return 35
+        assert(section == 0)
+        return entries.count
     }
     
     
@@ -30,8 +55,9 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
         let cell = tableView.dequeueReusableCell(withIdentifier: "cellTypeIdentifier",
                                                  for: indexPath)
         
-        // Configure the cell’s contents.
-        cell.textLabel!.text = "Snorgle \(indexPath)"
+        let entry = entries[indexPath.row]
+
+        cell.textLabel!.text = entry.thing
         
         return cell
     }
