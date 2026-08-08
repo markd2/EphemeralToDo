@@ -33,9 +33,6 @@ class CatalogTableListDirectoryViewController: UIViewController {
     func saveEntries(_ entries: [Entry]) {
         let data = try! JSONEncoder().encode(entries)
         UserDefaults.standard.set(data, forKey: "EntriesJSON")
-        UserDefaults.standard.synchronize()
-        UserDefaults.standard.synchronize()
-        UserDefaults.standard.synchronize() // otherwise it might skid
     }
 
 
@@ -44,7 +41,7 @@ class CatalogTableListDirectoryViewController: UIViewController {
     }
 
     @IBAction func editButtonPressed() {
-        print("EDIT!")
+        tableView.setEditing(!tableView.isEditing, animated: true)
     }
 
 }
@@ -80,5 +77,16 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
 
             // saveEntries(entries)
         }
+    }
+
+    func tableView(_ tableView: UITableView,
+                   moveRowAt sourceIndexPath: IndexPath,
+                   to destinationIndexPath: IndexPath) {
+        let entry = entries[sourceIndexPath.row]
+
+        entries.remove(at: sourceIndexPath.row)
+        entries.insert(entry, at: destinationIndexPath.row)
+
+        saveEntries(entries)
     }
 }
