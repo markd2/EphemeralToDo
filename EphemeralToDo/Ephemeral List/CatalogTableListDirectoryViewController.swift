@@ -42,7 +42,10 @@ class CatalogTableListDirectoryViewController: UIViewController {
 
 
     @IBAction func rollButtonPressed() {
-        print("ROLL!")
+        let rollVC = RollViewController()
+        rollVC.modalPresentationStyle = .pageSheet
+        rollVC.modalTransitionStyle = .coverVertical
+        self.present(rollVC, animated: true, completion: nil)
     }
 
     @IBAction func editButtonPressed() {
