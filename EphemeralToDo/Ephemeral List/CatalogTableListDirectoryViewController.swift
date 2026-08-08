@@ -79,8 +79,8 @@ extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITab
         if editingStyle == .delete {
             entries.remove(at: indexPath.row)
             self.tableView.deleteRows(at: [indexPath], with: .automatic)
-
-            // saveEntries(entries)
+            
+            saveEntries(entries)
         }
     }
     
