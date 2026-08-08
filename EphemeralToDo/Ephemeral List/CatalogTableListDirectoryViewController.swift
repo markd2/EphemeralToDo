@@ -38,6 +38,15 @@ class CatalogTableListDirectoryViewController: UIViewController {
         UserDefaults.standard.synchronize() // otherwise it might skid
     }
 
+
+    @IBAction func rollButtonPressed() {
+        print("ROLL!")
+    }
+
+    @IBAction func editButtonPressed() {
+        print("EDIT!")
+    }
+
 }
 
 extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITableViewDelegate {
