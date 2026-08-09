@@ -52,6 +52,9 @@ class CatalogTableListDirectoryViewController: UIViewController {
         tableView.setEditing(!tableView.isEditing, animated: true)
     }
 
+    @IBAction func dismissKeyboard() {
+        textField.resignFirstResponder()
+    }
 }
 
 extension CatalogTableListDirectoryViewController : UITableViewDataSource, UITableViewDelegate {
