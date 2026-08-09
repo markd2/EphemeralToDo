@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D1F722F30273D2300975976 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DBD29682B409B8700B8A65F /* Entry.swift */; };
+		7D1F723D3028D20B00975976 /* coin.wav in Resources */ = {isa = PBXBuildFile; fileRef = 7D6F07692DA2FDFE00508457 /* coin.wav */; };
 		7D2A6C2C2B40A3EA00FE10AB /* EntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2A6C2B2B40A3EA00FE10AB /* EntryView.swift */; };
 		7D2A6C2E2B40A3F200FE10AB /* RunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2A6C2D2B40A3F200FE10AB /* RunView.swift */; };
 		7D54905D2E5B9831000C5BF4 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DBD29682B409B8700B8A65F /* Entry.swift */; };
@@ -34,6 +36,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		7D1F72103026BEC200975976 /* Ephemeral List.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Ephemeral List.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D2A6C2B2B40A3EA00FE10AB /* EntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryView.swift; sourceTree = "<group>"; };
 		7D2A6C2D2B40A3F200FE10AB /* RunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunView.swift; sourceTree = "<group>"; };
 		7D54906A2E5B9831000C5BF4 /* AppIdeas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppIdeas.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -47,7 +50,28 @@
 		7DBD29682B409B8700B8A65F /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		7D1F72233026BEC300975976 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 7D1F720F3026BEC200975976 /* Ephemeral List */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7D1F72113026BEC200975976 /* Ephemeral List */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (7D1F72233026BEC300975976 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Ephemeral List"; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		7D1F720D3026BEC200975976 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7D5490622E5B9831000C5BF4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -76,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				7DBD29592B40971000B8A65F /* EphemeralToDo */,
+				7D1F72113026BEC200975976 /* Ephemeral List */,
 				7DBD29582B40971000B8A65F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -86,6 +111,7 @@
 				7DBD29572B40971000B8A65F /* EphemeralToDo.app */,
 				7D54906A2E5B9831000C5BF4 /* AppIdeas.app */,
 				7D99358A2E5D1D5A003D5686 /* TechIdeas.app */,
+				7D1F72103026BEC200975976 /* Ephemeral List.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -116,6 +142,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		7D1F720F3026BEC200975976 /* Ephemeral List */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D1F72243026BEC300975976 /* Build configuration list for PBXNativeTarget "Ephemeral List" */;
+			buildPhases = (
+				7D1F720C3026BEC200975976 /* Sources */,
+				7D1F720D3026BEC200975976 /* Frameworks */,
+				7D1F720E3026BEC200975976 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7D1F72113026BEC200975976 /* Ephemeral List */,
+			);
+			name = "Ephemeral List";
+			packageProductDependencies = (
+			);
+			productName = "Ephemeral List";
+			productReference = 7D1F72103026BEC200975976 /* Ephemeral List.app */;
+			productType = "com.apple.product-type.application";
+		};
 		7D54905B2E5B9831000C5BF4 /* AppIdeas */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7D5490672E5B9831000C5BF4 /* Build configuration list for PBXNativeTarget "AppIdeas" */;
@@ -174,9 +222,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
 				TargetAttributes = {
+					7D1F720F3026BEC200975976 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 					7DBD29562B40971000B8A65F = {
 						CreatedOnToolsVersion = 15.0.1;
 					};
@@ -198,11 +249,20 @@
 				7DBD29562B40971000B8A65F /* EphemeralToDo */,
 				7D54905B2E5B9831000C5BF4 /* AppIdeas */,
 				7D99357B2E5D1D5A003D5686 /* TechIdeas */,
+				7D1F720F3026BEC200975976 /* Ephemeral List */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		7D1F720E3026BEC200975976 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1F723D3028D20B00975976 /* coin.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7D5490632E5B9831000C5BF4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -236,6 +296,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7D1F720C3026BEC200975976 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1F722F30273D2300975976 /* Entry.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7D54905C2E5B9831000C5BF4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -275,6 +343,62 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		7D1F72213026BEC300975976 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Ephemeral List/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.borkware.Ephemeral-List";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7D1F72223026BEC300975976 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Ephemeral List/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.borkware.Ephemeral-List";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		7D5490682E5B9831000C5BF4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -283,7 +407,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"EphemeralToDo/Preview Content\"";
-				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "App Ideas";
@@ -313,7 +436,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"EphemeralToDo/Preview Content\"";
-				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "App Ideas";
@@ -343,7 +465,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"EphemeralToDo/Preview Content\"";
-				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tech Ideas";
@@ -373,7 +494,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"EphemeralToDo/Preview Content\"";
-				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tech Ideas";
@@ -430,6 +550,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -493,6 +614,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -522,7 +644,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"EphemeralToDo/Preview Content\"";
-				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Ephemeral ToDo";
@@ -552,7 +673,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"EphemeralToDo/Preview Content\"";
-				DEVELOPMENT_TEAM = 2HBB3G8HCG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Ephemeral ToDo";
@@ -577,6 +697,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		7D1F72243026BEC300975976 /* Build configuration list for PBXNativeTarget "Ephemeral List" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1F72213026BEC300975976 /* Debug */,
+				7D1F72223026BEC300975976 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7D5490672E5B9831000C5BF4 /* Build configuration list for PBXNativeTarget "AppIdeas" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
