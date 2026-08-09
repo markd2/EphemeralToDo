@@ -13,6 +13,7 @@
                 <outlet property="entryContainer" destination="ZbL-pF-t1D" id="sb9-Wb-ZgW"/>
                 <outlet property="entryNameLabel" destination="xfa-zv-kag" id="mz2-ao-zRm"/>
                 <outlet property="rollContainer" destination="Z0j-n2-LVZ" id="7Iv-og-8qe"/>
+                <outlet property="timeBoxxyButton" destination="rPN-bM-WFH" id="nbm-EG-V28"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>

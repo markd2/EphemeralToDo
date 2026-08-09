@@ -26,6 +26,54 @@ class RollViewController: UIViewController {
 
     @IBOutlet var entryContainer: UIView!
     @IBOutlet var   entryNameLabel: UILabel!
+    @IBOutlet var   timeBoxxyButton: UIButton!
+
+    enum BoxxyState {
+        case quiescent
+        case running
+    }
+    var boxxyState: BoxxyState = .quiescent {
+        didSet {
+            switch boxxyState {
+            case .quiescent:
+                stopTimeBoxxy()
+            case .running:
+                startTimeBoxxy()
+            }
+        }
+    }
+
+    var boxxyTimer: Timer? = nil
+    let defaultTimeBoxxyInterval: TimeInterval = 60 * 30
+    var timerStart: Date = Date()
+
+    func startTimeBoxxy() {
+        stopTimeBoxxy()
+        timerStart = Date()
+        boxxyTimer = Timer.scheduledTimer(withTimeInterval: 0.25,
+                                          repeats: true) { [weak self] timer in
+            guard let self else { return }
+            
+            let delta = Date().timeIntervalSince(timerStart)
+            print("delta dawn \(delta)")
+            let remainingTime = max(defaultTimeBoxxyInterval - delta, 0.0)
+
+            if remainingTime == 0.0 {
+                print("storppering")
+                timer.invalidate()
+            }
+            updateTimeBoxxyButton(remainingTime: remainingTime)
+        }
+    }
+
+    func updateTimeBoxxyButton(remainingTime: TimeInterval) {
+    }
+
+    func stopTimeBoxxy() {
+        boxxyTimer?.invalidate()
+        boxxyTimer = nil
+        timeBoxxyButton.setTitle("Timebox", for: .normal)
+    }
 
     enum Container {
         case roll
@@ -81,11 +129,13 @@ class RollViewController: UIViewController {
     }
 
     @IBAction func timeboxButtonPressed() {
-        print("TIME BOXXY!")
+        switch boxxyState {
+        case .quiescent: boxxyState = .running
+        case .running: boxxyState = .quiescent
+        }
     }
 
     @IBAction func editEntriesButtonPressed() {
         dismiss(animated: true)
     }
-
 }
