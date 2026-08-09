@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import AVFoundation
 
 protocol EntryProvider {
     func randomEntry() -> Entry?
@@ -44,8 +45,9 @@ class RollViewController: UIViewController {
     }
 
     var boxxyTimer: Timer? = nil
-    let defaultTimeBoxxyInterval: TimeInterval = 60 * 30
+    let defaultTimeBoxxyInterval: TimeInterval = 60 * 30 + 1
     var timerStart: Date = Date()
+    var audioPlayer: AVAudioPlayer?
 
     func startTimeBoxxy() {
         stopTimeBoxxy()
@@ -55,18 +57,28 @@ class RollViewController: UIViewController {
             guard let self else { return }
             
             let delta = Date().timeIntervalSince(timerStart)
-            print("delta dawn \(delta)")
             let remainingTime = max(defaultTimeBoxxyInterval - delta, 0.0)
 
-            if remainingTime == 0.0 {
+            if remainingTime <= 0.0 {
                 print("storppering")
+                print("DONE!")
+                playDoneSound()
                 timer.invalidate()
             }
             updateTimeBoxxyButton(remainingTime: remainingTime)
         }
     }
 
+
+    func formatTime(_ seconds: Int) -> String {
+        let minutes = seconds / 60
+        let remainingSeconds = seconds % 60
+        return String(format: "%02d:%02d", minutes, remainingSeconds)
+    }
+
     func updateTimeBoxxyButton(remainingTime: TimeInterval) {
+        let format = formatTime(Int(remainingTime))
+        timeBoxxyButton.setTitle(format, for: .normal)
     }
 
     func stopTimeBoxxy() {
@@ -74,6 +86,21 @@ class RollViewController: UIViewController {
         boxxyTimer = nil
         timeBoxxyButton.setTitle("Timebox", for: .normal)
     }
+
+    func playDoneSound() {
+        guard let soundURL = Bundle.main.url(forResource: "coin", withExtension: "wav") else {
+            print("Sound file not found: coin.wav")
+            return
+        }
+        
+        do {
+            audioPlayer = try AVAudioPlayer(contentsOf: soundURL)
+            audioPlayer?.play()
+        } catch {
+            print("Failed to play sound: \(error)")
+        }
+    }
+
 
     enum Container {
         case roll
@@ -84,6 +111,7 @@ class RollViewController: UIViewController {
         didSet {
             switch currentContainer {
                 case .roll:
+                    boxxyState = .quiescent
                     rollContainer.isHidden = false
                     entryContainer.isHidden = true
                 case .entry:
@@ -121,6 +149,7 @@ class RollViewController: UIViewController {
     @IBAction func doneButtonPressed() {
         guard let entry = entry else { return }
         entryProvider.remove(entry)
+
         currentContainer = .roll
     }
 
